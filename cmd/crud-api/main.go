@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/arun-kushwaha04/crud-api/internal/config"
+	"github.com/arun-kushwaha04/crud-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -20,9 +21,7 @@ func main() {
 	// database setup
 	// setup router
 	router := http.NewServeMux()
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("welcome to crud api"))
-	})
+	router.HandleFunc("POST /api/students", student.New())
 
 	// setup server
 	server := http.Server{
