@@ -12,6 +12,7 @@ import (
 
 	"github.com/arun-kushwaha04/crud-api/internal/config"
 	"github.com/arun-kushwaha04/crud-api/internal/http/handlers/student"
+	"github.com/arun-kushwaha04/crud-api/internal/storage/sqlite"
 )
 
 func main() {
@@ -19,9 +20,16 @@ func main() {
 	cfg := config.MustLoad()
 
 	// database setup
+	storage, dbErr := sqlite.New(cfg)
+	if dbErr != nil {
+		log.Fatalf("Failed. to intialize db %s", dbErr)
+	}
+
+	slog.Info("storage intialized", slog.String("env", cfg.Env))
+
 	// setup router
 	router := http.NewServeMux()
-	router.HandleFunc("POST /api/students", student.New())
+	router.HandleFunc("POST /api/students", student.New(storage))
 
 	// setup server
 	server := http.Server{
